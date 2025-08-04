@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskEarn Pro - Daily Earning Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>TaskEarn Pro</h2>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="javascript:void(0)" class="nav-link active" onclick="event.preventDefault(); showPage('home');">Home</a>
+                <a href="javascript:void(0)" class="nav-link" onclick="event.preventDefault(); showPage('dashboard');">Dashboard</a>
+                <a href="javascript:void(0)" class="nav-link" onclick="event.preventDefault(); showPage('plans');">Plans</a>
+                <a href="javascript:void(0)" class="nav-link" onclick="event.preventDefault(); showPage('wallet');">Wallet</a>
+                <a href="javascript:void(0)" class="nav-link" onclick="event.preventDefault(); showPage('referral');">Referral</a>
+                <a href="javascript:void(0)" class="nav-link" onclick="event.preventDefault(); showPage('support');">Support</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn--outline btn--sm" id="loginBtn" onclick="showModal('loginModal')">Login</button>
+                <button class="btn btn--primary btn--sm" id="registerBtn" onclick="showModal('registerModal')">Register</button>
+                <button class="btn btn--secondary btn--sm hidden" id="logoutBtn" onclick="logout()">Logout</button>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="homePage" class="page active">
+            <div class="hero-section">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Earn ₹500-2000 Daily with TaskEarn Pro</h1>
+                        <p>Join thousands of users earning money through simple microtasks. Start your earning journey today!</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <h3>₹50L+</h3>
+                                <p>Total Paid</p>
+                            </div>
+                            <div class="stat">
+                                <h3>25K+</h3>
+                                <p>Active Users</p>
+                            </div>
+                            <div class="stat">
+                                <h3>99.9%</h3>
+                                <p>Uptime</p>
+                            </div>
+                        </div>
+                        <div class="hero-actions">
+                            <button class="btn btn--primary btn--lg" onclick="showModal('registerModal')">Start Earning Now</button>
+                            <button class="btn btn--outline btn--lg" onclick="showModal('loginModal')">Login</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <div class="container">
+                    <h2>Why Choose TaskEarn Pro?</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">💰</div>
+                            <h3>High Earnings</h3>
+                            <p>Earn up to ₹2000 daily with our premium plans</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Simple Tasks</h3>
+                            <p>Easy microtasks that anyone can complete</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <h3>Instant Payments</h3>
+                            <p>Quick UPI withdrawals directly to your account</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">👥</div>
+                            <h3>Referral Bonus</h3>
+                            <p>Earn 10% bonus on every referral</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-section">
+                <div class="container">
+                    <h2>What Our Users Say</h2>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card">
+                            <h4>Rahul Sharma</h4>
+                            <p>Earned ₹15,450 in just one month!</p>
+                            <span>Delhi</span>
+                        </div>
+                        <div class="testimonial-card">
+                            <h4>Priya Patel</h4>
+                            <p>Best earning platform I've used. Regular payments!</p>
+                            <span>Mumbai</span>
+                        </div>
+                        <div class="testimonial-card">
+                            <h4>Amit Kumar</h4>
+                            <p>Earning ₹18,900 monthly with Premium Plan</p>
+                            <span>Bangalore</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboardPage" class="page">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <div class="user-info">
+                        <span id="userWelcome">Welcome, User!</span>
+                        <div class="balance-display">
+                            <span>Balance: ₹<span id="userBalance">0</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card earnings-card">
+                        <h3>Today's Earnings</h3>
+                        <div class="earnings-amount">₹<span id="todayEarnings">0</span></div>
+                        <div class="earnings-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                            </div>
+                            <small>Daily goal: ₹500</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card plan-card">
+                        <h3>Active Plan</h3>
+                        <div id="activePlanInfo">
+                            <p>No active plan</p>
+                            <button class="btn btn--primary" onclick="showPage('plans')">Choose Plan</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card actions-card">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="btn btn--primary" onclick="showPage('wallet')">Recharge</button>
+                            <button class="btn btn--outline" onclick="showWithdrawModal()">Withdraw</button>
+                            <button class="btn btn--secondary" onclick="showPage('referral')">Refer</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card transactions-card">
+                        <h3>Recent Transactions</h3>
+                        <div id="recentTransactions">
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Plans Page -->
+        <section id="plansPage" class="page">
+            <div class="container">
+                <h1>Subscription Plans</h1>
+                <p class="page-subtitle">Choose the perfect plan to maximize your earnings</p>
+                
+                <div class="plans-grid" id="plansGrid">
+                    <!-- Plans will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Page -->
+        <section id="walletPage" class="page">
+            <div class="container">
+                <div class="wallet-header">
+                    <h1>Wallet</h1>
+                    <div class="wallet-balance">
+                        <h2>₹<span id="walletBalance">0</span></h2>
+                        <p>Available Balance</p>
+                    </div>
+                </div>
+
+                <div class="wallet-actions">
+                    <button class="btn btn--primary" onclick="showRechargeModal()">Recharge Wallet</button>
+                    <button class="btn btn--outline" onclick="showWithdrawModal()">Withdraw Funds</button>
+                </div>
+
+                <div class="wallet-history">
+                    <h3>Transaction History</h3>
+                    <div id="transactionHistory">
+                        <p>No transactions found</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Referral Page -->
+        <section id="referralPage" class="page">
+            <div class="container">
+                <h1>Referral Program</h1>
+                <p class="page-subtitle">Earn 10% bonus on every successful referral</p>
+
+                <div class="referral-stats">
+                    <div class="stat-card">
+                        <h3 id="totalReferrals">0</h3>
+                        <p>Total Referrals</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>₹<span id="referralEarnings">0</span></h3>
+                        <p>Referral Earnings</p>
+                    </div>
+                </div>
+
+                <div class="referral-link-section">
+                    <h3>Your Referral Link</h3>
+                    <div class="referral-link">
+                        <input type="text" id="referralLink" class="form-control" readonly>
+                        <button class="btn btn--primary" onclick="copyReferralLink()">Copy</button>
+                    </div>
+                </div>
+
+                <div class="referred-users">
+                    <h3>Referred Users</h3>
+                    <div id="referredUsersList">
+                        <p>No referrals yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Page -->
+        <section id="supportPage" class="page">
+            <div class="container">
+                <h1>Support & FAQ</h1>
+                
+                <div class="support-grid">
+                    <div class="support-card">
+                        <h3>Contact Support</h3>
+                        <p>Email: support@taskearnpro.com</p>
+                        <p>WhatsApp: +91 9876543210</p>
+                        <button class="btn btn--primary" onclick="showMessage('Support contacted successfully!', 'success')">Contact Us</button>
+                    </div>
+                    
+                    <div class="support-card">
+                        <h3>FAQ</h3>
+                        <div class="faq-item">
+                            <h4>How do I start earning?</h4>
+                            <p>Register, choose a plan, and start completing tasks!</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>When will I receive my payments?</h4>
+                            <p>Withdrawals are processed within 24 hours via UPI.</p>
+                        </div>
+                        <div class="faq-item">
+                            <h4>What is the referral bonus?</h4>
+                            <p>You earn 10% of what your referrals earn.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h3>Admin Access</h3>
+                    <button class="btn btn--secondary" onclick="showAdminKeyModal('planManagement')">Admin Panel</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to TaskEarn Pro</h3>
+                <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register with TaskEarn Pro</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="tel" class="form-control" id="registerMobile" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Referral Code (Optional)</label>
+                        <input type="text" class="form-control" id="registerReferral">
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recharge Modal -->
+    <div id="rechargeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Recharge Wallet</h3>
+                <button class="modal-close" onclick="closeModal('rechargeModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="rechargeForm" onsubmit="handleRecharge(event)">
+                    <div class="form-group">
+                        <label class="form-label">Amount (Min: ₹100)</label>
+                        <input type="number" class="form-control" id="rechargeAmount" min="100" required>
+                        <small>First recharge gets 10% bonus!</small>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Payment Method</label>
+                        <select class="form-control" id="paymentMethod" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="upi">UPI</option>
+                            <option value="debit">Debit Card</option>
+                            <option value="credit">Credit Card</option>
+                            <option value="netbanking">Net Banking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Proceed to Pay</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Withdraw Funds</h3>
+                <button class="modal-close" onclick="closeModal('withdrawModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="withdrawForm" onsubmit="handleWithdraw(event)">
+                    <div class="form-group">
+                        <label class="form-label">Amount (Min: ₹100)</label>
+                        <input type="number" class="form-control" id="withdrawAmount" min="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">UPI ID</label>
+                        <input type="text" class="form-control" id="withdrawUpiId" placeholder="example@paytm" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">UPI Number</label>
+                        <input type="tel" class="form-control" id="withdrawUpiNumber" placeholder="9876543210" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Withdraw</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Key Modal -->
+    <div id="adminKeyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Admin Authentication</h3>
+                <button class="modal-close" onclick="closeModal('adminKeyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="adminKeyForm" onsubmit="handleAdminAuth(event)">
+                    <div class="form-group">
+                        <label class="form-label">Admin Key</label>
+                        <input type="password" class="form-control" id="adminKey" placeholder="Enter admin key" required>
+                        <small>Use: ADMIN123 for plan management</small>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Authenticate</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Message Modal -->
+    <div id="messageModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="messageTitle">Notification</h3>
+                <button class="modal-close" onclick="closeModal('messageModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="messageText"></p>
+                <button class="btn btn--primary btn--full-width" onclick="closeModal('messageModal')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
